@@ -8,6 +8,17 @@ use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
+    public function destroy($id)
+{
+    // Find the show by its ID
+    $event = \App\Models\Event::findOrFail($id);
+    
+    // This will automatically TRIGGER a Soft Delete because of our model setup!
+    $event->delete(); 
+
+    // Send the user back to the main list with a success message
+    return redirect()->route('events.index')->with('success', 'Show hidden successfully.');
+}
     public function index()
     {
         $events = Event::orderBy('event_date', 'asc')->get();

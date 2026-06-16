@@ -28,6 +28,11 @@
                     <h4 class="card-title">{{ $event->title }}</h4>
                     <h6 class="card-subtitle mb-2 text-danger">📍 {{ $event->venue }}</h6>
                     <p class="card-text mt-3">{{ $event->description }}</p>
+                    <form action="{{ route('events.destroy', $event->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this show?');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger btn-sm">Delete Show</button>
+            </form>
                 </div>
                 <div class="card-footer bg-white border-top-0">
                     <small class="text-muted">🗓 {{ $event->event_date->format('l, F j, Y \a\t H:i') }}</small>
