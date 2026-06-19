@@ -2,29 +2,45 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes; // 1. ADD THIS LINE
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Event extends Model
 {
-    use HasFactory, SoftDeletes;
+    use SoftDeletes;
+
+    // Mass assignment protection bypass rules
     protected $fillable = [
         'title', 
         'description', 
         'venue', 
         'event_date', 
-        'user_id',
-        'image_path'
+        'category_id', 
+        'image', 
+        'user_id'
     ];
 
-    protected $casts = [
-        'event_date' => 'datetime',
-    ];
-
-    public function organizer()
+    /**
+     * Relationship with the Category model.
+     */
+    public function category()
     {
-        // Links the event to the user who posted it
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Relationship with the Comment model.
+     */
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * Relationship with the User model (Creator of the event).
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

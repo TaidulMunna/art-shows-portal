@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    // Relationship: A user can leave many comments
+public function comments()
+{
+    return $this->hasMany('App\Models\Comment');
+}
 }
